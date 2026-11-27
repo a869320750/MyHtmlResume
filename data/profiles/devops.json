@@ -1,0 +1,69 @@
+{
+  "key": "devops",
+  "label": "B · 研发效能 / DevOps",
+  "position": "研发效能 / 工程效率工程师",
+  "sections": [
+    "summary",
+    "skills",
+    "projects",
+    "work",
+    "education"
+  ],
+  "summaryBullets": [
+    "6.5 年系统软件工程师，在华为与航天分别从 0 到 1 建立 CI/CD 流水线、质量门禁体系与容器化测试基建，擅长把大型 C/C++ 代码库的构建、测试、发布流程从人工驱动转为流水线驱动。",
+    "流水线与门禁：五阶段流水线（lint / build / test / release / publish）拆分为独立 include；lint 采用分级策略——全量报告接入 GitLab Code Quality 与 HTML 报告，门禁只拦语法与未定义名等真错误，让团队真正用起来而不是想办法绕过。",
+    "测试基建：用 socat 虚拟串口与 docker-compose 双 mock 服务（带 healthcheck）替代真实硬件，把端到端验证做成无硬件可自证；67 个测试分单元 / 集成 / 系统 / 架构四类，全部在容器内运行以保证环境一致。",
+    "发布工程：单仓双产物配置驱动打包、release 自动计算版本号并处理撞号重试、publish 幂等挂载制品；版本号按模块改动自动 bump 并自动提 MR，替代发版前手工对版本号。"
+  ],
+  "projectOrder": [
+    "low-altitude/01-team-process-zero-to-one",
+    "low-altitude/05-lnc-unc-dual-lines",
+    "huawei/03-compiler-migration",
+    "low-altitude/03-rtkgnss",
+    "low-altitude/07-tiantong",
+    "huawei/02-technology-project",
+    "low-altitude/02-rk3588-compile",
+    "huawei/01-cluster-manager",
+    "low-altitude/04-crypto",
+    "huawei/04-maintenance-patch",
+    "huawei/05-ongoing-research",
+    "baosteel/01-data-collector"
+  ],
+  "skillOrder": [
+    "CI/CD 与发布治理",
+    "自动化测试与质量体系",
+    "容器化与环境一致性",
+    "编译工具链与构建体系",
+    "C/C++ 系统开发",
+    "交付与项目协同",
+    "Linux 内核与驱动",
+    "性能优化与问题定位",
+    "文档与知识沉淀",
+    "分布式系统",
+    "安全通信（国密）"
+  ],
+  "projectList": [
+    "low-altitude/01-team-process-zero-to-one",
+    "low-altitude/05-lnc-unc-dual-lines",
+    "huawei/03-compiler-migration",
+    "low-altitude/03-rtkgnss",
+    "huawei/02-technology-project"
+  ],
+  "projectGroups": [
+    {
+      "title": "核心项目 · 研发基建与构建体系",
+      "list": [
+        "low-altitude/01-team-process-zero-to-one",
+        "low-altitude/05-lnc-unc-dual-lines",
+        "huawei/03-compiler-migration"
+      ]
+    },
+    {
+      "title": "其他项目 · 端侧与底层技术底色",
+      "list": [
+        "low-altitude/03-rtkgnss",
+        "huawei/02-technology-project"
+      ]
+    }
+  ]
+}

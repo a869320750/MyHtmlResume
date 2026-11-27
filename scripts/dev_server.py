@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import os
+import platform
+import subprocess
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 
@@ -32,6 +34,30 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def detect_wsl_ip() -> str | None:
+    """在 WSL 里返回 Windows 可访问的地址；非 WSL 返回 None。"""
+    if "microsoft" not in platform.release().lower():
+        return None
+    try:
+        out = subprocess.run(
+            ["hostname", "-I"], capture_output=True, text=True, timeout=3
+        ).stdout.split()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out[0] if out else None
+
+
+def print_access_urls(port: int) -> None:
+    wsl_ip = detect_wsl_ip()
+    if wsl_ip:
+        # WSL2 的 localhost 端口转发有时不生效（端口落在 Hyper-V 保留区间、
+        # 或转发规则未建立），此时只能通过 WSL 自身的地址访问。
+        print(f"访问地址: http://{wsl_ip}:{port}/index.html   (WSL 直连，推荐)")
+        print(f"备用地址: http://localhost:{port}/index.html   (需 localhost 转发生效)")
+    else:
+        print(f"访问地址: http://localhost:{port}/index.html")
+
+
 def main() -> None:
     args = parse_args()
     root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -43,7 +69,7 @@ def main() -> None:
     print("  个人简历本地开发服务器（禁缓存）")
     print("=" * 42)
     print(f"项目目录: {os.getcwd()}")
-    print(f"访问地址: http://localhost:{args.port}/index.html")
+    print_access_urls(args.port)
     print("按 Ctrl+C 停止服务器")
     print("=" * 42)
 

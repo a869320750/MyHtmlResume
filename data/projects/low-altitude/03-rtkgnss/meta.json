@@ -20,7 +20,6 @@
   "result": [
     "位置数据以 40 字节级 NMEA 输入稳定产出 JSON，下游 RemoteID 与加密链路的 rid 按文件契约直接消费",
     "用 socat 虚拟串口 + docker-compose 双 mock（NTRIP、串口，均带 healthcheck）把整条链路做成无硬件可自证",
-    "67 个测试分四层（单元/集成/系统/架构），测试只在容器内运行保证环境一致",
-    "release.sh 产出带 VERSION/FILES/sha256 的 tar 包，systemd 托管，异常自动拉起"
+    "67 个测试分四类（单元/集成/系统/架构），测试只在容器内运行；release.sh 产出带 VERSION/校验和的 tar 包，systemd 托管并异常自动拉起"
   ]
 }

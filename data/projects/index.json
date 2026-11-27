@@ -7,6 +7,12 @@
   },
   {
     "category": "低空经济",
+    "icon": "📦",
+    "path": "low-altitude/05-lnc-unc-dual-lines",
+    "githubUrl": ""
+  },
+  {
+    "category": "低空经济",
     "icon": "🏗️",
     "path": "low-altitude/01-team-process-zero-to-one",
     "githubUrl": ""
@@ -24,10 +30,10 @@
     "githubUrl": ""
   },
   {
-    "category": "华为",
-    "icon": "⚡",
-    "path": "huawei/02-technology-project",
-    "githubUrl": ""
+    "category": "低空经济",
+    "icon": "📡",
+    "path": "low-altitude/03-rtkgnss",
+    "githubUrl": "https://github.com/a869320750/rtk-gnss-worker"
   },
   {
     "category": "低空经济",
@@ -37,14 +43,14 @@
   },
   {
     "category": "低空经济",
-    "icon": "📡",
-    "path": "low-altitude/03-rtkgnss",
-    "githubUrl": "https://github.com/a869320750/rtk-gnss-worker"
-  },
-  {
-    "category": "低空经济",
     "icon": "🔧",
     "path": "low-altitude/02-rk3588-compile",
+    "githubUrl": ""
+  },
+  {
+    "category": "华为",
+    "icon": "⚡",
+    "path": "huawei/02-technology-project",
     "githubUrl": ""
   },
   {
@@ -54,21 +60,15 @@
     "githubUrl": ""
   },
   {
-    "category": "宝钢",
-    "icon": "🏭",
-    "path": "baosteel/01-data-collector",
-    "githubUrl": "https://github.com/a869320750/MyOrm"
-  },
-  {
-    "category": "低空经济",
-    "icon": "📱",
-    "path": "low-altitude/05-lnc-unc-dual-lines",
-    "githubUrl": ""
-  },
-  {
     "category": "华为",
     "icon": "🔬",
     "path": "huawei/05-ongoing-research",
     "githubUrl": ""
+  },
+  {
+    "category": "宝钢",
+    "icon": "🏭",
+    "path": "baosteel/01-data-collector",
+    "githubUrl": "https://github.com/a869320750/MyOrm"
   }
 ]

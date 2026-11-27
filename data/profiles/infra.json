@@ -1,7 +1,7 @@
 {
   "key": "infra",
-  "label": "基础设施 / 构建工具链",
-  "position": "构建与工具链 / 基础设施工程师",
+  "label": "A · 编译工具链 / Build Engineer",
+  "position": "编译工具链 / Build 与 Release 工程师",
   "sections": [
     "summary",
     "skills",
@@ -10,42 +10,44 @@
     "education"
   ],
   "summaryBullets": [
-    "编译工具链与构建体系：主导千万行级 C/C++ 代码从 GCC 迁移至自研编译器，覆盖 20+ 代码仓，4 个月端到端交付并被多产品线复用",
-    "CI/CD 与发布治理：从 0 到 1 建立 GitLab CI 流水线与质量门禁，核心交付效率提升约 40%",
-    "系统底层能力：Linux 内核与驱动、分布式集群、IO 路径与性能调优，具备从问题定位到方案落地的完整链路经验"
+    "6.5 年 C/C++ 系统软件工程师，主导过千万行级 C/C++ 代码从 GCC 迁移至自研编译器的端到端交付；熟悉 CMake/Makefile 多仓统一构建、交叉编译工具链适配与反馈编译（PGO）优化。",
+    "构建体系改造：改造 CMC 流水线实现新旧编译链路隔离；并行拉多条验证分支，把串行等待变成并行推进；建立编译选项兼容性分类表并牵头跨部门评审。",
+    "多产物构建与发布：单仓双产物（同代码产出 UNC/LNC 两套交付包），差异收敛到配置表；处理 arm32/arm64 工具链与 Python ABI 差异；从 0 到 1 搭建 GitLab CI 五阶段流水线与质量门禁。",
+    "系统底层：Linux NVMe 内核驱动、IO 路径与 NUMA、用户态/内核态共享内存通信，具备从问题定位到方案落地的完整链路经验。"
   ],
   "projectOrder": [
     "huawei/03-compiler-migration",
-    "low-altitude/01-team-process-zero-to-one",
-    "huawei/01-cluster-manager",
-    "low-altitude/07-tiantong",
-    "huawei/02-technology-project",
-    "low-altitude/04-crypto",
-    "low-altitude/03-rtkgnss",
-    "low-altitude/02-rk3588-compile",
-    "huawei/04-maintenance-patch",
-    "baosteel/01-data-collector",
     "low-altitude/05-lnc-unc-dual-lines",
-    "huawei/05-ongoing-research"
+    "low-altitude/01-team-process-zero-to-one",
+    "low-altitude/02-rk3588-compile",
+    "huawei/02-technology-project",
+    "huawei/01-cluster-manager",
+    "low-altitude/03-rtkgnss",
+    "low-altitude/07-tiantong",
+    "low-altitude/04-crypto",
+    "huawei/04-maintenance-patch",
+    "huawei/05-ongoing-research",
+    "baosteel/01-data-collector"
   ],
   "skillOrder": [
     "编译工具链与构建体系",
-    "CI/CD 与发布治理",
     "C/C++ 系统开发",
+    "CI/CD 与发布治理",
     "Linux 内核与驱动",
-    "自动化测试与质量体系",
     "容器化与环境一致性",
-    "分布式系统",
+    "自动化测试与质量体系",
     "性能优化与问题定位",
+    "文档与知识沉淀",
+    "分布式系统",
     "安全通信（国密）",
     "交付与项目协同"
   ],
   "projectList": [
     "huawei/03-compiler-migration",
+    "low-altitude/05-lnc-unc-dual-lines",
     "low-altitude/01-team-process-zero-to-one",
-    "huawei/02-technology-project",
-    "huawei/01-cluster-manager",
     "low-altitude/02-rk3588-compile",
-    "low-altitude/07-tiantong"
+    "huawei/02-technology-project",
+    "huawei/01-cluster-manager"
   ]
 }

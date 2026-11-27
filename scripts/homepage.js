@@ -9,10 +9,11 @@ function escapeHtml(v) {
 }
 
 // ----- 渲染：Header -----
-function renderHeader(profile) {
+function renderHeader(profile, position) {
   const name = escapeHtml(profile.name || '');
   const avatar = escapeHtml(profile.avatar || '../images/avatar.jpg');
   const contacts = profile.contacts || {};
+  const title = escapeHtml(position || 'C/C++ 系统软件开发工程师');
 
   const contactHtml = [];
   if (contacts.phone) contactHtml.push(`<a href="tel:${escapeHtml(contacts.phone)}"><i class="fa-solid fa-phone"></i> ${escapeHtml(contacts.phone)}</a>`);
@@ -25,7 +26,7 @@ function renderHeader(profile) {
       <img class="hp-avatar" src="${avatar}" alt="${name}">
       <div class="hp-header-info">
         <div class="hp-name">${name}</div>
-        <div class="hp-title">系统软件工程师 · Build/Release 与编译工具链</div>
+        <div class="hp-title">${title}</div>
         <div class="hp-contact">${contactHtml.join('')}</div>
         <div class="hp-nav">
           <a class="hp-pill" href="ats.html"><i class="fa-solid fa-file-lines"></i> 简历</a>
@@ -39,6 +40,32 @@ function renderHeader(profile) {
 
 // ----- 渲染：分类 Tab 与项目卡片 -----
 let activeCategory = '全部';
+
+// 主页支持 ?profile=xxx，按该版本的 projectList / projectOrder 重排卡片；
+// 只调整顺序，不裁掉项目，保证分类 Tab 与全部卡片仍可见。
+function resolveProfileKey() {
+  const key = (new URLSearchParams(location.search).get('profile') || 'general').trim();
+  return /^[a-z0-9_-]{1,32}$/i.test(key) ? key : 'general';
+}
+
+function reorderByProfile(projects, profile) {
+  const list = Array.isArray(profile?.projectList) ? profile.projectList : [];
+  const order = Array.isArray(profile?.projectOrder) ? profile.projectOrder : [];
+  const ranked = list.length ? list : order;
+  if (!ranked.length) return projects;
+
+  const rank = new Map(ranked.map((path, i) => [path, i]));
+  return projects
+    .map((item, i) => ({ item, i }))
+    .sort((a, b) => {
+      const ra = rank.has(a.item.path) ? rank.get(a.item.path) : Infinity;
+      const rb = rank.has(b.item.path) ? rank.get(b.item.path) : Infinity;
+      if (ra === rb) return a.i - b.i;
+      return ra < rb ? -1 : 1;
+    })
+    .map(x => x.item);
+}
+
 
 function renderProjects(projects) {
   const categories = ['全部', ...new Set(projects.map(p => p.category))];
@@ -155,7 +182,10 @@ function renderWork(workData) {
           <div class="hp-work-company">${escapeHtml(job.company || '')}</div>
           <div class="hp-work-period">${escapeHtml(job.period || '')}</div>
         </div>
-        <div class="hp-work-position">${escapeHtml(job.position || '')}</div>
+        <div class="hp-work-position">
+          ${escapeHtml(job.position || '')}
+          ${job.note ? `<span class="hp-work-note">${escapeHtml(job.note)}</span>` : ''}
+        </div>
         ${items ? `<ul class="hp-work-details">${items}</ul>` : ''}
       </div>
     `;
@@ -166,8 +196,10 @@ function renderWork(workData) {
 // ----- 启动 -----
 async function init() {
   try {
-    const [profile, projects, repos, skills, education, work] = await Promise.all([
+    const profileKey = resolveProfileKey();
+    const [profile, variant, projects, repos, skills, education, work] = await Promise.all([
       fetchJson('../data/profile-base.json'),
+      fetchJson(`../data/profiles/${profileKey}.json`).catch(() => ({})),
       loadProjects(),
       fetchJson('../data/projects-github.json'),
       fetchJson('../data/skills.json'),
@@ -175,9 +207,9 @@ async function init() {
       fetchJson('../data/work.json')
     ]);
 
-    renderHeader(profile);
+    renderHeader(profile, variant.position);
     renderWork(work);
-    renderProjects(projects);
+    renderProjects(reorderByProfile(projects, variant));
     renderGithub(repos);
     renderSkills(skills);
     renderEducation(education);

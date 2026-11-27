@@ -1,7 +1,7 @@
 {
   "key": "general",
-  "label": "主简历",
-  "position": "系统软件工程师",
+  "label": "C++ 主线 · C/C++ 系统软件开发",
+  "position": "C/C++ 系统软件开发工程师",
   "sections": [
     "summary",
     "work",
@@ -10,42 +10,46 @@
     "education"
   ],
   "summaryBullets": [
-    "系统软件工程师，6.5 年经验。",
-    "做过千万行级 C/C++ 代码的编译器迁移、Linux 内核驱动与 IO 链路调优、以及在资源受限条件下用容器和模拟器构建可复现环境。",
-    "目标是 Build/Release 与编译工具链方向，向 Infra 延伸。"
+    "6.5 年系统软件工程师，C/C++ 为主线：3 年华为 C/C++ 底层开发（分布式集群管理、Linux NVMe 内核驱动、千万行级编译器迁移）；2 年 C#/.NET 工业软件；1.5 年端侧系统开发（Python 为主 + 芯片侧 C/C++ 适配）。",
+    "并发与 IPC：多线程同步（锁 / 信号量 / 条件变量）、多队列并发模型、锁等待策略（自旋 / 阻塞）选择、用户态-内核态共享内存通信；进程卡死时能用栈回溯判断是否锁等待，把范围收敛到具体线程与锁。",
+    "系统级问题定位：gdb、火焰图、tcpdump 抓包；在专家埋点支撑下借上层文件系统视角观测分配释放链路定位。",
+    "设备通信与协议：Socket/TCP、UART 串口、NMEA 与自研二进制协议（字段偏移 + CRC 校验）设计，手写状态机管理链路异常与重连；能在无真实硬件条件下用容器与虚拟设备完成端到端自证。"
   ],
   "projectOrder": [
-    "huawei/03-compiler-migration",
-    "low-altitude/01-team-process-zero-to-one",
     "huawei/01-cluster-manager",
-    "low-altitude/07-tiantong",
     "huawei/02-technology-project",
+    "huawei/03-compiler-migration",
     "low-altitude/04-crypto",
     "low-altitude/03-rtkgnss",
-    "low-altitude/02-rk3588-compile",
-    "huawei/04-maintenance-patch",
+    "low-altitude/07-tiantong",
     "baosteel/01-data-collector",
     "low-altitude/05-lnc-unc-dual-lines",
+    "low-altitude/02-rk3588-compile",
+    "low-altitude/01-team-process-zero-to-one",
+    "huawei/04-maintenance-patch",
     "huawei/05-ongoing-research"
   ],
   "projectList": [
-    "huawei/03-compiler-migration",
     "huawei/01-cluster-manager",
-    "low-altitude/01-team-process-zero-to-one",
-    "low-altitude/07-tiantong",
     "huawei/02-technology-project",
-    "low-altitude/04-crypto"
+    "huawei/03-compiler-migration",
+    "low-altitude/04-crypto",
+    "low-altitude/03-rtkgnss",
+    "low-altitude/07-tiantong",
+    "baosteel/01-data-collector"
   ],
   "skillOrder": [
-    "编译工具链与构建体系",
     "C/C++ 系统开发",
+    "设备通信与协议",
     "Linux 内核与驱动",
-    "CI/CD 与发布治理",
-    "自动化测试与质量体系",
-    "容器化与环境一致性",
-    "分布式系统",
     "性能优化与问题定位",
+    "分布式系统",
+    "编译工具链与构建体系",
+    "容器化与环境一致性",
     "安全通信（国密）",
+    "自动化测试与质量体系",
+    "CI/CD 与发布治理",
+    "文档与知识沉淀",
     "交付与项目协同"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "key": "embed",
-  "label": "C++ 系统 / 嵌入式",
-  "position": "C/C++ 系统开发工程师",
+  "label": "C · 嵌入式平台 / 工具链",
+  "position": "嵌入式平台 / 系统软件工程师",
   "sections": [
     "summary",
     "work",
@@ -10,42 +10,46 @@
     "education"
   ],
   "summaryBullets": [
-    "C/C++ 系统开发：分布式集群管理组件、窄带卫星通信系统、Linux 内核与驱动研发，单项目交付约 6000 行代码",
-    "嵌入式与硬件适配：RK3588 固件与设备树适配、I2C/SPI/UART 外设驱动验证，用示波器与逻辑分析仪定位硬件时序问题",
-    "工程化能力：主导 CI/CD 与自动化测试体系建设，把人工逐项验证压缩为脚本化回归"
+    "6.5 年系统软件工程师，覆盖 Linux 内核驱动、嵌入式交叉编译工具链、端侧通信与 CI/CD 基建，能在资源受限的嵌入式环境中完成从驱动适配到自动化构建交付的全链路。",
+    "端侧通信系统：从零重建窄带卫星链路（AT 指令驱动 + 8 状态 FSM + 8 线程与看门狗）、NTRIP/RTCM 与 NMEA 定位链路、国密 SM2/SM3/SM4 双后端（软件 gmssl / 大唐加密芯片，I2C 适配）。",
+    "硬件与固件：RK3588 与 SG2002 固件构建（boot.img / rootfs.img）、设备树与驱动适配、I2C/SPI/UART/USB 外设验证，用示波器与逻辑分析仪定位时序问题；内核改动以 diff 补丁方式纳管，环境可回放。",
+    "工程化能力：主导 CI/CD 与自动化测试体系建设，把人工逐项验证压缩为脚本化回归；用容器与虚拟串口/虚拟模组替代真实硬件。"
   ],
   "projectOrder": [
-    "huawei/01-cluster-manager",
     "low-altitude/07-tiantong",
-    "huawei/02-technology-project",
+    "low-altitude/02-rk3588-compile",
+    "low-altitude/05-lnc-unc-dual-lines",
     "low-altitude/04-crypto",
     "low-altitude/03-rtkgnss",
-    "low-altitude/02-rk3588-compile",
+    "huawei/02-technology-project",
+    "huawei/01-cluster-manager",
     "huawei/03-compiler-migration",
     "low-altitude/01-team-process-zero-to-one",
     "huawei/04-maintenance-patch",
-    "low-altitude/05-lnc-unc-dual-lines",
     "huawei/05-ongoing-research",
     "baosteel/01-data-collector"
   ],
   "skillOrder": [
-    "编译工具链与构建体系",
     "C/C++ 系统开发",
+    "设备通信与协议",
     "Linux 内核与驱动",
     "容器化与环境一致性",
     "自动化测试与质量体系",
-    "CI/CD 与发布治理",
     "分布式系统",
-    "性能优化与问题定位",
     "安全通信（国密）",
+    "性能优化与问题定位",
+    "编译工具链与构建体系",
+    "CI/CD 与发布治理",
+    "文档与知识沉淀",
     "交付与项目协同"
   ],
   "projectList": [
-    "huawei/01-cluster-manager",
     "low-altitude/07-tiantong",
-    "huawei/02-technology-project",
+    "low-altitude/02-rk3588-compile",
+    "low-altitude/05-lnc-unc-dual-lines",
     "low-altitude/04-crypto",
     "low-altitude/03-rtkgnss",
-    "low-altitude/02-rk3588-compile"
+    "huawei/02-technology-project",
+    "huawei/01-cluster-manager"
   ]
 }

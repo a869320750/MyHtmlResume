@@ -23,6 +23,27 @@ function renderSection(title, bodyHtml) {
   `.trim());
 }
 
+function renderProfileNav(profiles, currentKey) {
+  const root = $('#ats-root');
+  if (!Array.isArray(profiles) || !profiles.length) return;
+
+  const links = profiles.map(p => {
+    const active = p.key === currentKey;
+    const href = p.key === 'general' ? 'ats.html' : `ats.html?profile=${encodeURIComponent(p.key)}`;
+    return `<a class="ats-version-btn${active ? ' ats-version-btn-active' : ''}"
+              href="${href}"
+              title="${escapeHtml(p.hint || '')}"
+              ${active ? 'aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`;
+  }).join('');
+
+  root.insertAdjacentHTML('beforeend', `
+    <nav class="ats-version-nav no-print" aria-label="简历版本">
+      <span class="ats-version-label">版本</span>
+      ${links}
+    </nav>
+  `.trim());
+}
+
 function renderHeader(baseProfile, position) {
   const root = $('#ats-root');
   const name = escapeHtml(baseProfile.name || '');
@@ -60,6 +81,10 @@ async function renderWork() {
       <p class="ats-muted">${escapeHtml(item.period || '')}</p>
     `;
 
+    if (item.note) {
+      html += `<p class="ats-note">${escapeHtml(item.note)}</p>`;
+    }
+
     const details = item.details || [];
     if (details.length) {
       html += '<ol>';
@@ -96,43 +121,56 @@ function selectProjects(items, projectList, order) {
   return applyOrder(items, order, item => item.path);
 }
 
-async function renderProjects(projectList, order) {
-  const items = selectProjects(await loadProjects(), projectList, order);
+async function renderProjects(projectList, order, groups = []) {
+  const all = await loadProjects();
+  const byPath = new Map(all.map(item => [item.path, item]));
 
-  let html = '';
-  items.forEach(item => {
-    html += `
-      <h3>${escapeHtml(item.name)}</h3>
+  const projectHtml = (item, level = 'h3') => {
+    let html = `
+      <${level}>${escapeHtml(item.name)}</${level}>
       <p class="ats-muted">${escapeHtml(item.period || '')}</p>
     `;
-
     if (item.oneLiner) {
       html += `<p class="ats-oneliner">${escapeHtml(item.oneLiner)}</p>`;
     }
-
     if (item.background) {
       html += `<p><strong>项目背景：</strong>${escapeHtml(item.background)}</p>`;
     }
-
     const work = item.work || [];
     if (work.length) {
       html += '<p><strong>主要工作：</strong></p><ul>';
       work.forEach(w => html += `<li>${escapeHtml(w)}</li>`);
       html += '</ul>';
     }
-
     if (item.tech) {
       html += `<p><strong>技术栈：</strong>${escapeHtml(item.tech)}</p>`;
     }
-
     const result = item.result || [];
     if (result.length) {
       html += '<p><strong>成果：</strong></p><ul>';
       result.forEach(r => html += `<li>${escapeHtml(r)}</li>`);
       html += '</ul>';
     }
-  });
+    return html;
+  };
 
+  // 指定分组时按分组渲染（组内保持 profile 给定顺序），未指定则平铺
+  const grouped = Array.isArray(groups) && groups.length;
+  if (grouped) {
+    let html = '';
+    groups.forEach(group => {
+      const items = (group.list || []).map(p => byPath.get(p)).filter(Boolean);
+      if (!items.length) return;
+      html += `<h3 class="ats-group-title">${escapeHtml(group.title || '')}</h3>`;
+      items.forEach(item => { html += projectHtml(item, 'h4'); });
+    });
+    if (html) renderSection('项目经历', html);
+    return;
+  }
+
+  const items = selectProjects(all, projectList, order);
+  let html = '';
+  items.forEach(item => { html += projectHtml(item); });
   if (html) renderSection('项目经历', html);
 }
 
@@ -189,7 +227,7 @@ async function renderGithub() {
 
 // ----- Plain text export -----
 
-async function buildPlainText(baseProfile, position, summaryBullets, projectList = [], projectOrder = [], skillOrder = []) {
+async function buildPlainText(baseProfile, position, summaryBullets, projectList = [], projectOrder = [], skillOrder = [], projectGroups = []) {
   const contacts = baseProfile.contacts || {};
   const lines = [];
   const sep = () => lines.push('----------------------------------------');
@@ -212,16 +250,30 @@ async function buildPlainText(baseProfile, position, summaryBullets, projectList
     lines.push('工作经历');
     workData.forEach(item => {
       lines.push(`  ${item.company} - ${item.position} (${item.period || ''})`);
+      if (item.note) lines.push(`    ${item.note}`);
       (item.details || []).forEach(d => lines.push(`    - ${d.title}：${d.desc || ''}`));
     });
     sep();
   }
 
   // 项目经历（index.json + meta.json 合并后由 data.js 提供）
-  const projectItems = selectProjects(await loadProjects(), projectList, projectOrder);
+  const allProjects = await loadProjects();
+  const projectItems = Array.isArray(projectGroups) && projectGroups.length
+    ? projectGroups.flatMap(g => (g.list || []).map(p => allProjects.find(x => x.path === p)).filter(Boolean))
+    : selectProjects(allProjects, projectList, projectOrder);
   if (projectItems.length) {
     lines.push('项目经历');
+    const groupTitles = new Map();
+    if (Array.isArray(projectGroups)) {
+      projectGroups.forEach(g => (g.list || []).forEach(p => groupTitles.set(p, g.title || '')));
+    }
+    let lastGroup = null;
     projectItems.forEach(item => {
+      const groupTitle = groupTitles.get(item.path);
+      if (groupTitle && groupTitle !== lastGroup) {
+        lines.push(`  【${groupTitle}】`);
+        lastGroup = groupTitle;
+      }
       lines.push(`  ${item.name} (${item.period || ''})`);
       if (item.oneLiner) lines.push(`    一句话：${item.oneLiner}`);
       if (item.background) lines.push(`    项目背景：${item.background}`);
@@ -261,7 +313,7 @@ async function buildPlainText(baseProfile, position, summaryBullets, projectList
   return lines.join('\n');
 }
 
-function setupPlainTextExport(baseProfile, position, summaryBullets, projectList = [], projectOrder = [], skillOrder = []) {
+function setupPlainTextExport(baseProfile, position, summaryBullets, projectList = [], projectOrder = [], skillOrder = [], projectGroups = []) {
   const button = $('#copy-plain-text');
   const note = $('#copy-plain-text-note');
   if (!button) return;
@@ -274,7 +326,7 @@ function setupPlainTextExport(baseProfile, position, summaryBullets, projectList
 
   button.addEventListener('click', async () => {
     try {
-      const text = await buildPlainText(baseProfile, position, summaryBullets, projectList, projectOrder, skillOrder);
+      const text = await buildPlainText(baseProfile, position, summaryBullets, projectList, projectOrder, skillOrder, projectGroups);
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(text);
       } else {
@@ -305,7 +357,13 @@ function resolveProfileKey() {
 
 async function init() {
   const baseProfile = await fetchJson('../data/profile-base.json');
-  const config = await fetchJson(`../data/profiles/${resolveProfileKey()}.json`);
+  let profileKey = resolveProfileKey();
+  let config = await fetchJson(`../data/profiles/${profileKey}.json`).catch(() => null);
+  if (!config) {
+    profileKey = 'general';
+    config = await fetchJson('../data/profiles/general.json');
+  }
+  const profileIndex = await fetchJson('../data/profiles/index.json').catch(() => []);
 
   const position = config.position || '';
   const sections = config.sections || ['summary', 'work', 'projects', 'skills', 'github', 'education'];
@@ -313,22 +371,28 @@ async function init() {
   const projectList = config.projectList || [];
   const projectOrder = config.projectOrder || [];
   const skillOrder = config.skillOrder || [];
+  const projectGroups = config.projectGroups || [];
 
-  document.title = `${baseProfile.name} - 简历`;
+  const versionLabel = config.label || '';
+  document.title = `${baseProfile.name} - 简历${versionLabel ? ` - ${versionLabel}` : ''}`;
 
+  const versionNote = document.getElementById('ats-version-current');
+  if (versionNote) versionNote.textContent = versionLabel ? `当前版本：${versionLabel}` : '';
+
+  renderProfileNav(profileIndex, profileKey);
   renderHeader(baseProfile, position);
 
   for (const section of sections) {
     switch (section) {
       case 'summary': await renderSummary(summaryBullets); break;
       case 'work': await renderWork(); break;
-      case 'projects': await renderProjects(projectList, projectOrder); break;
+      case 'projects': await renderProjects(projectList, projectOrder, projectGroups); break;
       case 'skills': await renderSkills(skillOrder); break;
       case 'education': await renderEducation(); break;
     }
   }
 
-  setupPlainTextExport(baseProfile, position, summaryBullets, projectList, projectOrder, skillOrder);
+  setupPlainTextExport(baseProfile, position, summaryBullets, projectList, projectOrder, skillOrder, projectGroups);
 }
 
 init().catch(err => {

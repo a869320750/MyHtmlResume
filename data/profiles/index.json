@@ -1,0 +1,22 @@
+[
+  {
+    "key": "general",
+    "label": "C++ 主线",
+    "hint": "C++ 系统开发、并发、设备通信"
+  },
+  {
+    "key": "infra",
+    "label": "A · 编译工具链",
+    "hint": "Build/Release、交叉编译、CMake"
+  },
+  {
+    "key": "devops",
+    "label": "B · 研发效能",
+    "hint": "CI/CD、测试基建、发布工程"
+  },
+  {
+    "key": "embed",
+    "label": "C · 嵌入式平台",
+    "hint": "端侧系统、驱动、工具链"
+  }
+]
