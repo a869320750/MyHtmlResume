@@ -187,6 +187,9 @@ def check_profile() -> None:
         fail("data/profile-base.json 缺少 name")
 
     for profile_path in sorted((DATA / "profiles").glob("*.json")):
+        if profile_path.name == "index.json":
+            # index.json 是下拉菜单的元数据（数组），不是 profile 配置，跳过
+            continue
         config = load_json(profile_path)
         if not isinstance(config, dict):
             fail(f"{rel(profile_path)} 顶层应为对象")
