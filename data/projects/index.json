@@ -70,5 +70,11 @@
     "icon": "🏭",
     "path": "baosteel/01-data-collector",
     "githubUrl": "https://github.com/a869320750/MyOrm"
+  },
+  {
+    "category": "个人",
+    "icon": "JYJ",
+    "path": "personal/01-English-preparation",
+    "githubUrl": "https://github.com/a869320750/MyOrm"
   }
 ]
