@@ -1,0 +1,20 @@
+{
+  "tags": ["design-pattern", "cpp", "csharp", "code-review"],
+  "oneLiner": "梳理自己代码里真正用到的设计模式：依赖倒置、适配器、模板方法与泛型仓储、元数据驱动，以及一处设计文档与实现不一致的真实案例。",
+  "name": "设计模式实践总结",
+  "period": null,
+  "background": "不是 GoF 23 种的目录，只挑自己代码中能找出证据的模式，并说明当时的动机、为什么不用别的方案、以及哪些模式其实没用过。",
+  "work": [
+    "依赖倒置：xuanyu 国密通信抽出 IHardware 接口，AuthClient 通过构造参数注入实现，解决无硬件时无法测试的问题。",
+    "适配器：HardwareAdapter 把第三方芯片 SDK 的 C 接口（裸指针 + 自定义错误码）包装成 IHardware 的 vector 接口。",
+    "模板方法与泛型仓储：MyOrm 的 BaseDAL<T> 用 12 个 virtual 方法收口二十多张表的增删改查，新增表从改三处变为定义一处。",
+    "元数据驱动：SocketFieldAttribute 标注定长报文字段的偏移与长度，MessageUtil 用反射按特性解析，协议变更不改解析代码。",
+    "如实记录：location_publisher.py 实际是 if/elif 分支，与设计文档中的 Protocol + 4 实现不一致，分析原因与取舍。"
+  ],
+  "tech": ["C++", "C#", "Python", "Reflection", "Design Patterns"],
+  "result": [
+    "整理出实际使用的 5 种模式及其代码位置，避免面试时夸大",
+    "明确列出未使用过的模式（Observer / Visitor / Chain / Builder / Singleton / Proxy），以及为什么没用",
+    "记录一处命名误导的坑：名为 Factory 的类实际在查询工厂业务表，与工厂模式无关"
+  ]
+}

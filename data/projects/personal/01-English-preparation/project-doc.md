@@ -3,7 +3,7 @@
 ## 自我介绍
 
 - 面试官您好，我是金英杰, 我硕士毕业于东北大学软件工程专业，六年开发经验。我过去的工作涵盖面比较广，核心是后端应用开发，同时也负责过 CI/CD 工程化落地与交付管理，并深入过底层性能调优。 我目前总共有四段工作经历。
-  - Good afternoon, interviewers. My name is Jin Yingjie. I have a master’s degree in Software Engineering from Northeastern University. I have six years of development experience. My past work cover a broad range, with a core focus on backend application development. I have also been responsible for CI/CD engineering implementation and delivery management. As well as in-depth performance tuning at the lower levels.  I have a total of four work experiences.
+  - Good afternoon, interviewers. My name is Jin Yingjie. I have a master’s degree in Software Engineering from Northeastern University. I have six years of development experience. My past work cover a broad range, with a core focus on backend application development. I have also been responsible for CI/CD engineering implementation and delivery management. As well as in-depth performance tuning at the lower levels. I have a total of four work segments.
 
 - 我毕业后的第一段工作在宝钢工程技术集团。我在这里的主要工作是使用C-sharp给炼钢工厂开发工业控制软件相关工作。开发的软件包括：基于winform的前端工业生产控制系统和基于socket的后端通信系统。在这里我打下了坚实的编程基础，熟悉了软件开发的全流程。
   - My first job after graduation was at Baosteel Engineering Technology Group.My main job here is to develop industrial control software for steel mills using C-sharp.Includes a front-end industrial production control system based on WinForm and a back-end communication system based on socket.Here, I laid a solid foundation in programming and became familiar with the entire process of software development.

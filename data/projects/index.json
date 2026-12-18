@@ -73,8 +73,14 @@
   },
   {
     "category": "个人",
-    "icon": "JYJ",
+    "icon": "面",
     "path": "personal/01-English-preparation",
-    "githubUrl": "https://github.com/a869320750/MyOrm"
+    "githubUrl": ""
+  },
+  {
+    "category": "个人",
+    "icon": "🧩",
+    "path": "personal/02-design-patterns",
+    "githubUrl": ""
   }
 ]
